@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   GLOBAL BASE STYLES
+   ============================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #FAF3E0;
+  color: #2C1A0E;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =============================================
+   CUSTOM SCROLLBAR
+   ============================================= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EDE0C8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C8963E;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A67A2E;
+}
+
+/* =============================================
+   TYPOGRAPHY CLASSES
+   ============================================= */
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* =============================================
+   SECTION PADDING
+   ============================================= */
+.section-padding {
+  @apply py-20 px-4 md:px-8 lg:px-16;
+}
+
+/* =============================================
+   GRADIENT TEXT
+   ============================================= */
+.gradient-text {
+  background: linear-gradient(135deg, #C8963E 0%, #D4A574 50%, #C8963E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* =============================================
+   CUSTOM BUTTON STYLES
+   ============================================= */
+.btn-gold {
+  @apply bg-gold text-espresso font-semibold px-8 py-3 rounded-full transition-all duration-300;
+  box-shadow: 0 4px 24px rgba(200, 150, 62, 0.35);
+}
+
+.btn-gold:hover {
+  @apply bg-gold-dark;
+  box-shadow: 0 8px 32px rgba(200, 150, 62, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  @apply border-2 border-cream text-cream font-semibold px-8 py-3 rounded-full transition-all duration-300;
+}
+
+.btn-outline:hover {
+  @apply bg-cream text-espresso;
+  transform: translateY(-2px);
+}
+
+/* =============================================
+   CARD STYLES
+   ============================================= */
+.menu-card {
+  @apply bg-white rounded-2xl overflow-hidden transition-all duration-300;
+  box-shadow: 0 4px 24px rgba(107, 63, 42, 0.1);
+}
+
+.menu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(107, 63, 42, 0.2);
+}
+
+/* =============================================
+   SECTION HEADING STYLES
+   ============================================= */
+.section-tag {
+  @apply text-gold font-semibold tracking-widest uppercase text-sm;
+}
+
+.section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  @apply text-4xl md:text-5xl font-bold text-espresso leading-tight;
+}
+
+/* =============================================
+   IMAGE LAZY LOAD
+   ============================================= */
+img.lazy {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+img.lazy.loaded {
+  opacity: 1;
+}
+
+/* =============================================
+   GRAIN TEXTURE OVERLAY
+   ============================================= */
+.grain-overlay {
+  position: relative;
+}
+
+.grain-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* =============================================
+   ACTIVE NAV LINK
+   ============================================= */
+.nav-link {
+  @apply relative font-medium transition-colors duration-200;
+}
+
+.nav-link::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-0 h-0.5 bg-gold transition-all duration-300;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  @apply w-full;
+}
+
+/* =============================================
+   STAR RATING
+   ============================================= */
+.star-filled {
+  color: #C8963E;
+}
+
+/* =============================================
+   HERO VIDEO WRAPPER
+   ============================================= */
+.video-container {
+  will-change: transform, border-radius, width, height;
+}
+
+/* =============================================
+   GALLERY HOVER EFFECT
+   ============================================= */
+.gallery-item {
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.gallery-item img {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+/* =============================================
+   GLASS MORPHISM
+   ============================================= */
+.glass {
+  background: rgba(250, 243, 224, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(250, 243, 224, 0.2);
+}
+
+/* =============================================
+   ANIMATED UNDERLINE HEADING
+   ============================================= */
+.heading-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.heading-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #C8963E, #D4A574);
+  border-radius: 2px;
+}
+
+/* =============================================
+   RESPONSIVE CONTAINER
+   ============================================= */
+.container-custom {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
